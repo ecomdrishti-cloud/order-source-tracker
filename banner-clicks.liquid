@@ -1,0 +1,42 @@
+<script>
+// Banner clicks: notes on the cart which banner or strip was clicked today, so the order shows it. Changes nothing visitors see.
+// Lives in snippets/banner-clicks.liquid and is rendered once, just before the closing body tag in layout/theme.liquid.
+// The opening popup is not listed here, because it already writes "Order source" on the cart by itself.
+(() => {
+  // To add a banner or strip: [CSS selector, name shown in the tracker]. Add the same name to PROMOS in page.html.
+  const PARTS = [
+    ['.acb', 'Main banner carousel'],
+    ['[id*="lakshya_giveaway"]', 'Giveaway strip'],
+    ['.dp-strip__inner', 'Book strip (product page)'],
+    ['.croma-offer-banner', 'Offer banner (product page)'],
+  ];
+  const tidy = (s) => String(s || '').replace(/[\s|›]+/g, ' ').trim().slice(0, 80);
+  const pictureName = (el) => { const p = el.querySelector('img[alt]:not([alt=""]), video[aria-label]'); return p ? p.getAttribute('alt') || p.getAttribute('aria-label') : ''; };
+  function nameClick(target) {
+    const el = target instanceof Element && target.closest('a[href]'), hit = el && PARTS.find(([css]) => el.closest(css));
+    if (!hit) return ''; // Arrows and dots inside a banner are buttons, not links, and do not count.
+    const picture = tidy(pictureName(el)), words = tidy(el.getAttribute('aria-label')) || tidy(el.textContent);
+    let item = (hit[1] === 'Main banner carousel' || el.pathname.includes('/products/') ? picture || words : words || picture) || el.pathname;
+    if (hit[1] === 'Book strip (product page)') {
+      const h = el.closest(hit[0]).querySelector('.dp-strip__heading'), strip = tidy(h && h.textContent);
+      if (strip && strip !== item) item = strip + ': ' + item;
+    }
+    if (hit[1] === 'Offer banner (product page)') item = picture || 'Banner';
+    return hit[1] + ' › ' + item;
+  }
+  function note(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    try {
+      const label = nameClick(e.target); if (!label) return;
+      const day = new Date(Date.now() + 19800000).toISOString().slice(0, 10), key = 'dp_banner_clicks';
+      let old = {}; try { old = JSON.parse(localStorage.getItem(key)) || {}; } catch { /* private window */ }
+      const list = (old.day === day ? old.list : []).filter((l) => l !== label).concat(label).slice(-6);
+      try { localStorage.setItem(key, JSON.stringify({ day, list })); } catch { /* same */ }
+      const root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+      fetch(root + 'cart/update.js', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ attributes: { _banner_clicks: [day, ...list].join(' | ') } }) }).catch(() => {});
+    } catch { /* tracking must never disturb the shop */ }
+  }
+  document.addEventListener('click', note, true);
+  document.addEventListener('auxclick', note, true);
+})();
+</script>

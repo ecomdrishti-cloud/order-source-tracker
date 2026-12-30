@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>Order Source Tracker</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:dark;--ink:#0f151d;--deep:#1f245d;--card:#191e49;--line:rgba(255,255,255,.11);--soft:#b7bce0;--blue:#4a4cfa;--btn:linear-gradient(90deg,#4f68ff,#4a40f6);--hot:linear-gradient(90deg,#f5458a,#e01d66)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#1f245d,#0f151d 720px,#151a3c 1700px,#0f151d 2900px) var(--ink);color:#fff;font:400 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;position:relative;overflow-x:hidden}
+.arcs{position:absolute;inset:0 0 auto;height:1000px;width:100%;pointer-events:none}
+.arcs circle{fill:none;stroke:url(#fade)}
+.view{transition:opacity .15s}.busy .view{opacity:.5}.view>.card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+header{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line);border-radius:0 0 20px 20px}
+header div{max-width:1180px;margin:auto;padding:16px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+#sync{color:var(--soft);font-size:13px}
+main{position:relative;max-width:1180px;margin:auto;padding:52px 20px 72px;display:grid;gap:20px}main>*{min-width:0}
+.view{display:grid;gap:20px}.view>*{min-width:0}
+.hero{text-align:center;display:grid;justify-items:center;gap:20px;margin-bottom:16px}
+.pill{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;padding:7px 8px 7px 22px;border-radius:40px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:700;font-size:16px}
+.pill b{background:var(--hot);border-radius:40px;padding:5px 16px;font-weight:700}
+[hidden],[data-mode=light] .full{display:none!important}
+h1{font-weight:300;font-size:clamp(32px,5vw,48px);line-height:1.18;letter-spacing:-.02em;margin:0;text-wrap:balance}h1 b{font-weight:800;display:block}
+h2{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:0 0 18px}
+mark{color:inherit;background:linear-gradient(var(--blue),var(--blue)) 0 92%/100% 6px no-repeat}
+.card{background:linear-gradient(rgba(31,36,93,.55),rgba(31,36,93,.95)) var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hero .bar{justify-content:center}
+label{color:var(--soft);font-size:14px;display:inline-flex;align-items:center;gap:8px}
+button,input,select{font:inherit;font-size:14px;color:#fff;padding:9px 18px;border:1px solid var(--line);border-radius:40px;background-color:#20265f;max-width:100%}
+input,select{border-color:rgba(255,255,255,.28)}option{background:#20265f}
+input::placeholder{color:#9aa0cc}
+button{cursor:pointer;font-weight:700}button:hover{background-color:#2c3380}button[aria-pressed=true],#csv{background:var(--btn);border-color:transparent}#csv{margin-left:auto}#csv:hover{filter:brightness(1.12)}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.tiles .card{padding:22px;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tiles .lead{background:var(--btn);border-color:transparent}.lead .k{color:#fff}
+.k{color:var(--soft);font-size:14px;line-height:1.4}.v{font-size:clamp(22px,2.2vw,29px);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.flow{columns:2;column-gap:20px;margin-bottom:-20px}.flow .card{break-inside:avoid;margin-bottom:20px}
+.scroll{overflow-x:auto;scrollbar-color:#4a52a8 transparent}.scroll:empty::before{content:"Loading…";color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th{text-align:left;color:var(--soft);font-weight:500;font-size:13px;white-space:nowrap}td,th{padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{padding-right:2px}tbody tr:last-child td{border-bottom:0}
+#list tbody tr:hover td{background:rgba(255,255,255,.04)}#list table{font-size:13px}#list td,#list th{padding-right:12px}#list .w{min-width:104px}label:has(#bpick){max-width:100%}#bpick{min-width:0;flex:1}#s_buyers .w{min-width:150px}#s_buyers td{white-space:pre-line}#s_buyers td:nth-child(2){font-weight:700}.sub .link{font-weight:700}#list td:first-child{font-weight:700}#list td:nth-child(2){white-space:nowrap}
+.n{text-align:right;white-space:nowrap}.w{min-width:130px;max-width:320px;overflow-wrap:anywhere}
+.m{height:6px;background:var(--btn);border-radius:6px;margin-top:8px;min-width:4px}tbody tr:first-child .m{background:var(--hot)}
+.tag{display:inline-block;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;background:rgba(255,255,255,.1);white-space:nowrap}.tag.on{background:var(--blue)}
+.days{display:flex;align-items:flex-end;gap:4px;height:210px;border-bottom:1px solid var(--line)}
+.days div{flex:1;max-width:56px;height:100%;display:flex;align-items:flex-end}.days i{display:block;width:100%;background:linear-gradient(#5b74ff,#4a40f6);border-radius:6px 6px 0 0}.days .top i{background:linear-gradient(#f5458a,#e01d66)}.days div:hover i{filter:brightness(1.25)}
+nav{display:flex;gap:6px}nav button{padding:7px 16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#f5458a;margin-right:8px;animation:beat 1.8s infinite}@keyframes beat{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}.big{font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 8px}
+.feed{list-style:none;margin:0;padding:0;max-height:520px;overflow-y:auto;scrollbar-color:#4a52a8 transparent}.feed li{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.feed li:last-child{border:0}.feed small{display:block;color:var(--soft);font-size:13px}.feed .buy{font-weight:700;color:#ff8ab8}
+.step{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:14px;align-items:center;padding:9px 0}.step div{background:rgba(255,255,255,.07);border-radius:8px}.step i{display:block;height:30px;border-radius:8px;background:var(--btn);min-width:3px}.step:last-child i{background:var(--hot)}.step b{font-variant-numeric:tabular-nums;text-align:right;min-width:104px}.step small{font-weight:400;color:var(--soft);display:block}
+.link{background:none;border:0;padding:0;border-radius:4px;font-size:inherit;text-decoration:underline;text-decoration-color:#6d7bff;text-underline-offset:3px}.link:hover{background:none;color:#aab6ff}
+dialog{background:#1b2055;color:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;width:min(620px,calc(100vw - 28px));max-height:85vh}dialog::backdrop{background:rgba(8,11,20,.75)}
+.pick{position:relative;z-index:4}#dates{display:inline-flex;align-items:center;gap:10px;border-color:rgba(255,255,255,.28)}#dates::after{content:"";width:7px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#cal{position:absolute;top:calc(100% + 12px);right:0;width:336px;max-width:calc(100vw - 28px);padding:20px;background:#1b2055;border:1px solid rgba(255,255,255,.16);border-radius:26px;box-shadow:0 24px 60px rgba(5,8,20,.6);text-align:center}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:700;font-size:16px}.calhead button{width:38px;height:38px;padding:0;display:grid;place-items:center}.calhead i{width:9px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateX(-2px) rotate(-45deg)}.calhead button:first-child i{transform:translateX(2px) rotate(135deg)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px}.calgrid span{color:var(--soft);font-size:12px;padding:6px 0}
+.calgrid button{height:40px;padding:0;border:0;border-radius:50%;background:none;font-weight:500;font-variant-numeric:tabular-nums}.calgrid button:hover:not(:disabled){background:rgba(255,255,255,.14)}.calgrid button:disabled{opacity:.28}
+.calgrid .in{background:rgba(74,76,250,.32);border-radius:0}.calgrid .a{background:var(--btn);border-radius:50% 0 0 50%;font-weight:700}.calgrid .z{background:var(--btn);border-radius:0 50% 50% 0;font-weight:700}.calgrid .a.z{border-radius:50%}.calgrid .now{color:#ff8ab8;font-weight:800}.calgrid .now.a,.calgrid .now.z{color:#fff}
+.calhint{color:var(--soft);font-size:13px;margin:12px 0 0}
+.group td{font-weight:700;padding-top:20px}.group small{display:block;font-weight:400;color:var(--soft)}.group .m,.group:first-child .m{background:var(--btn);max-width:320px}.sub td:first-child{padding-left:18px;color:#dfe2fb}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin:8px 0 12px}
+#msg{background:#4b1636;border-color:#f5458a;border-radius:20px;padding:16px 22px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles .lead{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}.flow{columns:1}.live{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){main{padding:36px 14px 56px;gap:14px}#s_promos td,#s_promos th{padding-right:7px;font-size:12px}#s_promos .w{min-width:70px}#s_promos .sub td:first-child{padding-left:8px}.card{padding:20px 18px;border-radius:22px}.tiles{gap:12px}.tiles .card{padding:18px}.v{font-size:22px}td,th{padding-right:10px}.w{min-width:88px}table{font-size:13px}#list .w{min-width:130px}.days{gap:2px}.days i{border-radius:3px 3px 0 0}.pill{font-size:14px;padding-left:16px}#csv{margin-left:0}header{position:static}.hero{position:relative;z-index:4}.pick{position:static}#cal{top:auto;left:0;right:0;margin:12px auto 0}.step{grid-template-columns:1fr auto;gap:6px 10px}.step div{grid-column:1/-1;grid-row:2}.big{font-size:56px}}
+</style></head><body data-mode="light">
+<svg class="arcs" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset=".9" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="720" cy="900" r="220"/><circle cx="720" cy="900" r="310"/><circle cx="720" cy="900" r="400"/><circle cx="720" cy="900" r="490"/><circle cx="720" cy="900" r="580"/><circle cx="720" cy="900" r="670"/><circle cx="720" cy="900" r="760"/></svg>
+<header><div><span class="brand"><img src="data:image/png;base64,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" alt="" width="36" height="46">Drishti Publications</span><nav id="tabs"><button data-tab="orders">Orders</button><button data-tab="site">Banner orders</button></nav><span id="sync"></span></div></header>
+<main>
+<div class="hero"><div class="pill" id="lead" hidden><span>Top known source</span><b id="leadname"></b></div>
+<h1 data-view="orders">Where every order <b>comes from</b></h1><h1 data-view="site" hidden>Which banners <b>bring orders</b></h1>
+<div class="bar" id="range"><button data-d="1">Today</button><button data-d="7">Last 7 days</button><button data-d="30">Last 30 days</button><button data-d="60">Last 60 days</button>
+<div class="pick"><button id="dates" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal"></button><div id="cal" role="dialog" aria-label="Choose dates" hidden></div></div></div></div>
+<div class="card" id="msg" role="alert" hidden></div>
+<div data-view="site" class="view" hidden>
+<div class="card"><h2>Banners, strips and popup: <mark>orders they brought</mark></h2><div class="scroll" id="s_promos"></div><p class="k" style="margin:12px 0 0">Orders placed by people who clicked it earlier the same day. Click a number to see those orders. An order counts under everything its buyer clicked, so the rows can add up to more than the real total. Some "Buy now" orders may be missing here, but the Orders tab has every order.</p></div>
+<div class="card" id="buyercard"><h2>Who <mark>bought after clicking</mark></h2><div class="bar" style="margin-bottom:16px"><label>Clicked <select id="bpick"><option value="">Any banner, strip or popup</option></select></label><span class="k" id="bsum"></span></div><div class="scroll" id="s_buyers"></div></div>
+</div>
+<div data-view="orders" class="view">
+<div class="tiles">
+<div class="card lead"><div class="k">Orders</div><div class="v" id="t1">—</div></div>
+<div class="card"><div class="k">Order value</div><div class="v" id="t2">—</div></div>
+<div class="card"><div class="k">Average order</div><div class="v" id="t3">—</div></div>
+<div class="card"><div class="k">Average visits before buying</div><div class="v" id="t4">—</div></div>
+<div class="card"><div class="k">Orders helped by another source</div><div class="v" id="t5">—</div></div></div>
+<div class="two"><div class="card"><h2><mark>Bought after</mark> a visit from</h2><div class="scroll" id="sources"></div></div>
+<div class="card"><h2><mark>First came</mark> from</h2><div class="scroll" id="first"></div></div></div>
+<div class="card"><h2>Orders <mark>per day</mark></h2><div class="days" id="days" role="img" aria-label="Orders per day"></div><div class="ends"><span id="dayfrom"></span><span id="dayto"></span></div><div class="k" id="dayword"></div></div>
+<div class="card"><h2>Order <mark>by order</mark></h2><div class="bar" style="margin-bottom:16px"><label>Bought after <select id="source"><option value="">Any source</option></select></label>
+<label>Order number <input id="find" size="8" inputmode="numeric" placeholder="17337"></label><button id="csv">Download CSV</button></div>
+<div class="scroll" id="list"></div><div class="bar" style="margin-top:16px"><button id="prev">Newer</button><button id="next">Older</button></div></div>
+<div class="flow"><div class="card"><h2>One source brought them, another closed the sale</h2><div class="scroll" id="paths"></div></div>
+<div class="card"><h2>Campaigns</h2><div class="scroll" id="campaigns"></div></div>
+<div class="card"><h2>First page they landed on</h2><div class="scroll" id="landing"></div></div>
+<div class="card"><h2>Discount codes</h2><div class="scroll" id="codes"></div><h2 style="margin-top:28px">New and returning customers</h2><div class="scroll" id="customers"></div></div></div>
+</div>
+</main><script>
+var MODE = document.body.dataset.mode, $ = function (id) { return document.getElementById(id); }, page = 0, turn = 0, start, end;
+var N = new Intl.NumberFormat('en-IN'), num = function (x) { return x == null ? '—' : N.format(x); }, inr = function (x) { return x == null ? '—' : '₹' + N.format(Math.round(x)); };
+function today() { return new Date(Date.now() + 19800000).toISOString().slice(0, 10); }
+function back(n) { return new Date(Date.parse(today()) - n * 864e5).toISOString().slice(0, 10); }
+var key = new URLSearchParams(location.hash.slice(1)).get('key') || '';
+addEventListener('hashchange', function () { location.reload(); });
+// ---- The data: one locked file per month. The key is the part of the link after #, which browsers never send to GitHub. ----
+var index = null, indexAt = 0, state = {}, rows = {}, have = {}, lock = null, line1 = Promise.resolve();
+async function grab(name) { var r = await fetch(name, { cache: 'no-store' }); if (!r.ok) throw new Error('The tracker did not answer. It will try again in a minute.'); return r; }
+async function unseal(name, print) {
+  var b = new Uint8Array(await (await grab(name + '.bin?v=' + print)).arrayBuffer()), p;
+  try { p = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, lock, b.slice(12))); } catch (e) { throw new Error('This link is not valid any more. Ask for the current department link.'); }
+  return new Response(new Blob([p.slice(4, 4 + new DataView(p.buffer).getUint32(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+}
+async function refresh(a, z) {
+  if (!index || Date.now() - indexAt > 50000) {
+    var i = await (await grab('index.json?t=' + Date.now())).json();
+    if (i.missing) throw new Error('Setup is not finished. Still needed in GitHub, under Settings, Secrets and variables, Actions: ' + i.missing.join(', ') + '.');
+    if (!key) throw new Error('Open the full department link. It ends with #key= and a long code.');
+    if (!index || i.salt !== index.salt) {
+      var raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), 'PBKDF2', false, ['deriveKey']);
+      lock = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: Uint8Array.from(atob(i.salt), function (c) { return c.charCodeAt(0); }), iterations: 200000 }, raw, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }
+    if (have.state !== i.files.state) { state = await unseal('state', i.files.state); have.state = i.files.state; }
+    index = i; indexAt = Date.now();
+  }
+  await Promise.all(Object.keys(index.files).filter(function (m) { return m !== 'state' && m >= a.slice(0, 7) && m <= z.slice(0, 7) && have[m] !== index.files[m]; }).map(async function (m) { var print = index.files[m]; rows[m] = await unseal(m, print); have[m] = print; }));
+}
+function tally(list, name) { var m = new Map(); list.forEach(function (o) { [].concat(name(o)).forEach(function (k) { if (!k) return; var x = m.get(k) || { name: k, orders: 0, value: 0 }; x.orders++; x.value += o.value; m.set(k, x); }); }); return Array.from(m.values()).sort(function (a, b) { return b.orders - a.orders; }); }
+function partOf(label) { return label.split(' › ')[0]; }
+var ANSWER = {
+  '/api/summary': function (l) {
+    var helped = l.filter(function (o) { return o.ready && o.first_from !== o.closed_by; }), seen = l.filter(function (o) { return o.visits != null; }), by = function (f, n) { return tally(l, f).slice(0, n || 100); };
+    return { total: { orders: l.length, value: l.reduce(function (a, o) { return a + o.value; }, 0), assisted: helped.length, visits: seen.length ? seen.reduce(function (a, o) { return a + o.visits; }, 0) / seen.length : null },
+      sources: by(function (o) { return o.closed_by; }), first: by(function (o) { return o.first_from; }), paths: tally(helped, function (o) { return o.first_from + ' → ' + o.closed_by; }).slice(0, 15),
+      campaigns: by(function (o) { return o.campaign; }, 25), landing: by(function (o) { return o.landing; }, 15), codes: by(function (o) { return o.codes; }, 15), customers: by(function (o) { return o.order_index == null ? '' : o.order_index > 1 ? 'Returning' : 'New'; }),
+      days: tally(l, function (o) { return o.day; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; }), state: { last_sync: state.last_sync, last_error: state.last_error, history: state.history } };
+  },
+  '/api/orders': function (l, q) {
+    var no = String(q.find || '').replace(/\D/g, ''), at = (Number(q.page) || 0) * 50;
+    l = l.filter(function (o) { return (!q.source || o.closed_by === q.source) && (!no || o.name.replace(/\D/g, '') === no); });
+    if (!q.csv) return { rows: l.slice(at, at + 50), more: l.length > at + 50 };
+    var cell = function (v) { var s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }; // A leading = + - @ would run as a formula in Excel.
+    var cols = { name: 'Order', created: 'Placed (UTC)', value: 'Value', status: 'Payment', closed_by: 'Bought after', first_from: 'First came from', visits: 'Visits', days: 'Days to buy', campaign: 'Campaign', landing: 'First page', codes: 'Discount code', order_index: 'Customer order number', items: 'Bought', clicked: 'Banner, strip or popup clicked' }, names = Object.keys(cols);
+    return '\ufeff' + [names.map(function (n) { return cell(cols[n]); }).join(',')].concat(l.map(function (o) { return names.map(function (n) { return cell(n === 'clicked' ? o.clicked.join('; ') : o[n]); }).join(','); })).join('\r\n');
+  },
+  '/api/site': function (l) { return { items: tally(l, function (o) { return o.clicked; }), parts: tally(l, function (o) { return Array.from(new Set(o.clicked.map(partOf))); }) }; },
+  '/api/buyers': function (l, q) {
+    l = l.filter(function (o) { return o.clicked.some(function (c) { return !q.pick || c === q.pick || partOf(c) === q.pick; }); });
+    return { rows: l.slice(0, 100), total: { orders: l.length, value: l.reduce(function (a, o) { return a + o.value; }, 0) } };
+  }
+};
+async function api(path, more) {
+  var a = start, z = end; line1 = line1.catch(function () {}).then(function () { return refresh(a, z); }); await line1;
+  var list = Object.keys(rows).sort().reverse().reduce(function (all, m) { return all.concat(rows[m]); }, []).filter(function (o) { return o.day >= a && o.day <= z; }), out = ANSWER[path](list, more || {});
+  return new Response(typeof out === 'string' ? out : JSON.stringify(out));
+}
+// Answers are remembered while the page is open: a range or tab seen before shows at once, then updates. Nothing is redrawn when nothing changed.
+var memo = new Map(), drawn = {}, problem = '';
+async function fresh(path, more, mine, draw) {
+  var k = path + JSON.stringify([start, end, more]), put = function (text) { if (drawn[path] === k + text) return; drawn[path] = k + text; draw(JSON.parse(text)); };
+  if (memo.has(k)) put(memo.get(k));
+  var text = await (await api(path, more)).text(); memo.delete(k); memo.set(k, text); if (memo.size > 24) memo.delete(memo.keys().next().value);
+  if (mine === turn) put(text);
+}
+function table(el, heads, rows) {
+  el.replaceChildren();
+  if (!rows.length) { el.textContent = 'Nothing in these dates.'; return; }
+  var t = document.createElement('table'), h = t.createTHead().insertRow(), b = t.createTBody();
+  heads.forEach(function (x) { var th = document.createElement('th'); th.textContent = x[0]; th.className = x[1]; h.append(th); });
+  rows.forEach(function (r) { var tr = b.insertRow(); r.forEach(function (v, i) { var td = tr.insertCell(); td.className = heads[i][1]; td.textContent = v; }); });
+  el.append(t);
+}
+function group(id, rows, label, meter) {
+  var sum = rows.reduce(function (a, r) { return a + r.orders; }, 0), top = Math.max.apply(null, rows.map(function (r) { return r.orders; }).concat(1));
+  table($(id), [[label, 'w'], ['Orders', 'n'], ['Share', 'n'], ['Order value', 'n']].filter(function (h) { return meter || h[0] !== 'Share'; }),
+    rows.map(function (r) { var c = [r.name === '/' ? 'Homepage' : r.name, num(r.orders)]; if (meter) c.push((r.orders / sum * 100).toFixed(1) + '%'); c.push(inr(r.value)); return c; }));
+  if (meter) $(id).querySelectorAll('tbody tr').forEach(function (tr, i) { var d = document.createElement('div'); d.className = 'm'; d.style.width = rows[i].orders / top * 100 + '%'; tr.cells[0].append(d); });
+}
+function fail(e) { $('msg').hidden = false; $('msg').textContent = e.message; }
+var when = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+function dayName(s) { return new Date(s + 'T00:00:00Z').toLocaleDateString('en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short' }); }
+function inShopify(tr, o) { var a = document.createElement('a'); a.className = 'link'; a.style.color = 'inherit'; a.textContent = o.name; a.href = state.admin + o.id; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = 'Open in Shopify for the buyer\'s name and contact details (needs a staff login)'; tr.cells[0].replaceChildren(a); }
+async function orders(mine) {
+  await fresh('/api/orders', { source: $('source').value, find: $('find').value, page: page }, mine, function (d) {
+  table($('list'), [['Order', ''], ['Placed', ''], ['Value', 'n'], ['Bought after', 'w'], ['First came from', 'w'], ['Visits', 'n'], ['Campaign', 'w'], ['First page', 'w'], ['Discount code', ''], ['Customer', ''], ['Payment', '']],
+    d.rows.map(function (r) { return [r.name, when.format(new Date(r.created)), inr(r.value), r.closed_by, r.first_from, num(r.visits), r.campaign, r.landing, r.codes, r.order_index == null ? '' : r.order_index > 1 ? 'Returning' : 'New', r.status.charAt(0) + r.status.slice(1).toLowerCase().replace(/_/g, ' ')]; }));
+  $('list').querySelectorAll('tbody tr').forEach(function (tr, i) { inShopify(tr, d.rows[i]); var c = tr.cells[9], s = document.createElement('span'); if (!c || !c.textContent) return; s.className = c.textContent === 'New' ? 'tag on' : 'tag'; s.textContent = c.textContent; c.replaceChildren(s); });
+  $('prev').disabled = !page; $('next').disabled = !d.more;
+  });
+}
+async function load(quiet) {
+  var mine = ++turn; if (!quiet) { page = 0; drawn = {}; problem = ''; $('msg').hidden = true; } var slow = setTimeout(function () { if (mine === turn) document.body.classList.add('busy'); }, quiet ? 1e9 : 200); $('dates').textContent = start === end ? fullDay(start) : dayName(start) + ' – ' + fullDay(end);
+  document.querySelectorAll('#range [data-d]').forEach(function (b) { b.setAttribute('aria-pressed', String(end === today() && start === back(b.dataset.d - 1))); });
+  try {
+    if (tab === 'site') { $('lead').hidden = true; await Promise.all([site(mine), buyers(mine)]); }
+    else await Promise.all([totals(mine), orders(mine)]);
+    if (mine === turn) { if (problem) fail(new Error(problem)); else $('msg').hidden = true; }
+  } catch (e) { if (mine === turn) fail(e); }
+  clearTimeout(slow); document.body.classList.remove('busy');
+}
+async function totals(mine) {
+  await fresh('/api/summary', {}, mine, function (d) {
+    var t = d.total; $('t1').textContent = num(t.orders); $('t2').textContent = inr(t.value); $('t3').textContent = t.orders ? inr(t.value / t.orders) : '—'; $('t4').textContent = t.visits == null ? '—' : t.visits.toFixed(1); $('t5').textContent = num(t.assisted || 0);
+    group('sources', d.sources, 'Source', true); group('first', d.first, 'Source', true); group('paths', d.paths, 'First came from → bought after'); group('campaigns', d.campaigns, 'Campaign'); group('landing', d.landing, 'Page'); group('codes', d.codes, 'Code'); group('customers', d.customers, 'Customer');
+    var top = Math.max.apply(null, d.days.map(function (x) { return x.orders; }).concat(1)), word = d.days.length ? 'Busiest day: ' + num(top) + ' orders. Point at a bar for its day.' : 'Nothing in these dates.';
+    $('dayword').textContent = word;
+    // Days without an order still get their place on the line.
+    var byDay = {}, line = []; d.days.forEach(function (x) { byDay[x.name] = x; });
+    if (d.days.length) for (var at = Date.parse(d.days[0].name), stop = Date.parse(d.days[d.days.length - 1].name); at <= stop; at += 864e5) { var iso = new Date(at).toISOString().slice(0, 10); line.push(byDay[iso] || { name: iso, orders: 0, value: 0 }); }
+    $('dayfrom').textContent = line.length ? dayName(line[0].name) : ''; $('dayto').textContent = line.length > 1 ? dayName(line[line.length - 1].name) : '';
+    $('days').replaceChildren.apply($('days'), line.map(function (x) { var b = document.createElement('div'), i = document.createElement('i'); b.append(i); i.style.height = x.orders / top * 100 + '%'; if (x.orders === top) b.className = 'top'; b.onpointerenter = function () { $('dayword').textContent = dayName(x.name) + ': ' + num(x.orders) + ' orders, ' + inr(x.value); }; b.onpointerleave = function () { $('dayword').textContent = word; }; return b; }));
+    var known = d.sources.find(function (s) { return s.name !== 'Direct or unknown' && s.name !== 'Being worked out by Shopify'; }); $('lead').hidden = !known; if (known) $('leadname').textContent = known.name;
+    var keep = $('source').value, names = d.sources.map(function (s) { return s.name; }); if (keep && names.indexOf(keep) < 0) names.push(keep);
+    $('source').replaceChildren.apply($('source'), [new Option('Any source', '')].concat(names.map(function (n) { return new Option(n, n); }))); $('source').value = keep;
+    var s = d.state; $('sync').textContent = (s.last_sync ? 'Last checked with Shopify ' + when.format(new Date(s.last_sync)) + '.' : 'Waiting for the first update, which can take a few minutes.') + (s.last_sync && s.history !== 'done' ? ' Still copying past orders.' : '');
+    problem = s.last_error ? 'The last update failed. ' + s.last_error : s.last_sync && Date.now() - Date.parse(s.last_sync) > 72e5 ? 'New orders stopped arriving after ' + when.format(new Date(s.last_sync)) + '. Check the Actions tab in GitHub.' : '';
+  });
+}
+// ---- Banner orders ----
+var tab = 'orders', PROMOS = ['Opening popup', 'Main banner carousel', 'Giveaway strip', 'Book strip (product page)', 'Offer banner (product page)'];
+async function site(mine) {
+  await fresh('/api/site', {}, mine, function (d) {
+    var sums = {}, list = [], kinds = [], offer = [new Option('Any banner, strip or popup', '')], keep = $('bpick').value, top = 1;
+    d.parts.forEach(function (p) { sums[p.name] = p; top = Math.max(top, p.orders); });
+    PROMOS.concat(d.parts.map(function (p) { return p.name; }).filter(function (n) { return PROMOS.indexOf(n) < 0; })).forEach(function (p) {
+      var s = sums[p] || { orders: 0, value: 0 }; list.push([p, num(s.orders), inr(s.value)]); kinds.push([p, p, s.orders]); offer.push(new Option(p, p));
+      d.items.filter(function (x) { return partOf(x.name) === p; }).slice(0, 12).forEach(function (x) { var item = x.name.slice(p.length + 3); list.push([item, num(x.orders), inr(x.value)]); kinds.push([null, x.name, x.orders]); offer.push(new Option('– ' + item, x.name)); });
+    });
+    if (keep && !offer.some(function (o) { return o.value === keep; })) offer.push(new Option(keep, keep)); $('bpick').replaceChildren.apply($('bpick'), offer); $('bpick').value = keep;
+    table($('s_promos'), [['Component', 'w'], ['Orders', 'n'], ['Order value', 'n']], list);
+    $('s_promos').querySelectorAll('tbody tr').forEach(function (tr, i) {
+      var k = kinds[i], cell = tr.cells[1]; tr.className = k[0] ? 'group' : 'sub';
+      if (k[2]) { var b = document.createElement('button'); b.className = 'link'; b.textContent = cell.textContent; b.title = 'See these orders'; b.onclick = function () { $('bpick').value = k[1]; buyers(turn).catch(fail); $('buyercard').scrollIntoView({ block: 'center' }); $('bpick').focus({ preventScroll: true }); }; cell.replaceChildren(b); }
+      if (!k[0]) return; var m = document.createElement('div'); m.className = 'm'; m.style.width = k[2] / top * 100 + '%'; tr.cells[0].append(m);
+    });
+  });
+}
+async function buyers(mine) {
+  var pick = $('bpick').value; await fresh('/api/buyers', { pick: pick }, mine, function (d) { if (pick !== $('bpick').value) return;
+    $('bsum').textContent = d.total.orders ? num(d.total.orders) + (d.total.orders === 1 ? ' order, ' : ' orders, ') + inr(d.total.value) + (d.total.orders > d.rows.length ? '. Showing the newest ' + num(d.rows.length) + '.' : '') : '';
+    table($('s_buyers'), [['Order', ''], ['Order value', 'n'], ['What they bought', 'w'], ['What they clicked', 'w'], ['Came from', 'w'], ['Customer', ''], ['Placed', '']], d.rows.map(function (r) {
+      return [r.name, inr(r.value), r.items || '—', r.clicked.join('\n'), r.closed_by, r.order_index == null ? '—' : r.order_index > 1 ? 'Returning, order ' + r.order_index : 'New', when.format(new Date(r.created))]; }));
+    if (!d.rows.length) $('s_buyers').textContent = 'No orders from these clicks in these dates.';
+    $('s_buyers').querySelectorAll('tbody tr').forEach(function (tr, i) { inShopify(tr, d.rows[i]); });
+  });
+}
+$('bpick').onchange = function () { buyers(turn).catch(fail); };
+function show(name) { tab = name; document.querySelectorAll('[data-view]').forEach(function (e) { e.hidden = e.dataset.view !== name; }); document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tab === name)); }); load(); }
+document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { show(b.dataset.tab); }; });
+function relist() { orders(++turn).catch(fail); }
+document.querySelectorAll('#range [data-d]').forEach(function (b) { b.onclick = function () { end = today(); start = back(b.dataset.d - 1); load(); }; });
+// ---- Calendar: click the first day, then the last ----
+var month, first = null, calOpen = false;
+function fullDay(s, long) { return new Date(s + 'T00:00:00Z').toLocaleDateString('en-IN', { timeZone: 'UTC', day: 'numeric', month: long ? 'long' : 'short', year: 'numeric' }); }
+function moved(s, n) { return new Date(Date.parse(s) + n * 864e5).toISOString().slice(0, 10); }
+function drawCal(focus) {
+  var at = new Date(month + '-01T00:00:00Z'), y = at.getUTCFullYear(), m = at.getUTCMonth(), now = today(), a = first || start, z = first || end;
+  var head = document.createElement('div'), grid = document.createElement('div'), hint = document.createElement('p'), title = document.createElement('div');
+  var step = function (n, label) { var b = document.createElement('button'), to = new Date(Date.UTC(y, m + n, 1)).toISOString().slice(0, 7); b.append(document.createElement('i')); b.setAttribute('aria-label', label); b.disabled = to > now.slice(0, 7); b.onclick = function () { month = to; drawCal(); var again = $('cal').querySelectorAll('.calhead button')[n < 0 ? 0 : 1]; if (!again.disabled) again.focus(); }; return b; };
+  title.textContent = at.toLocaleDateString('en-IN', { timeZone: 'UTC', month: 'long', year: 'numeric' }); title.setAttribute('aria-live', 'polite');
+  head.className = 'calhead'; head.append(step(-1, 'Month before'), title, step(1, 'Next month'));
+  grid.className = 'calgrid'; ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach(function (d) { var s = document.createElement('span'); s.textContent = d; grid.append(s); });
+  for (var i = 0, days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); i < days; i++) (function (day) {
+    var b = document.createElement('button'), c = []; b.textContent = Number(day.slice(8)); b.dataset.day = day; b.setAttribute('aria-label', fullDay(day, true)); b.disabled = day > now;
+    if (!i) b.style.gridColumnStart = at.getUTCDay() + 1;
+    if (day === a) c.push('a'); if (day === z) c.push('z'); if (day > a && day < z) c.push('in'); if (day === now) c.push('now'); b.className = c.join(' '); if (day >= a && day <= z) b.setAttribute('aria-pressed', 'true');
+    b.onclick = function () { if (!first) { first = day; drawCal(day); return; } start = day < first ? day : first; end = day < first ? first : day; closeCal(true); load(); };
+    grid.append(b);
+  })(month + '-' + String(i + 1).padStart(2, '0'));
+  hint.className = 'calhint'; hint.textContent = first ? 'Now click the last day. Click the same day again for one day only.' : 'Click the first day.';
+  $('cal').replaceChildren(head, grid, hint);
+  if (focus) { var f = $('cal').querySelector('[data-day="' + focus + '"]'); if (f) f.focus(); }
+}
+function closeCal(back) { calOpen = false; first = null; $('cal').hidden = true; $('dates').setAttribute('aria-expanded', 'false'); if (back) $('dates').focus(); }
+$('dates').onclick = function () { if (calOpen) return closeCal(); calOpen = true; first = null; month = end.slice(0, 7); $('cal').hidden = false; $('dates').setAttribute('aria-expanded', 'true'); drawCal(end); };
+$('cal').onkeydown = function (e) {
+  if (e.key === 'Escape') { e.stopPropagation(); return closeCal(true); }
+  var by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], day = e.target.dataset.day; if (!by || !day) return;
+  e.preventDefault(); var to = moved(day, by); if (to > today()) return; month = to.slice(0, 7); drawCal(to);
+};
+document.addEventListener('pointerdown', function (e) { if (calOpen && !e.target.closest('.pick')) closeCal(); });
+$('source').onchange = $('find').onchange = function () { page = 0; relist(); };
+$('prev').onclick = function () { page--; relist(); }; $('next').onclick = function () { page++; relist(); };
+$('csv').onclick = async function () { try { var blob = await (await api('/api/orders', { source: $('source').value, find: $('find').value, csv: 1 })).blob(), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'order-sources-' + start + '-to-' + end + '.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); } catch (e) { fail(e); } };
+end = today(); start = back(29); show('orders');
+// Fetch the other tab quietly once this one is up, so it opens at once.
+setTimeout(function () { if (tab !== 'orders') return; fresh('/api/site', {}, -1).catch(function () {}); fresh('/api/buyers', { pick: '' }, -1).catch(function () {}); }, 2500);
+// While in view: the order list every minute, the totals every 5 minutes. After midnight, move a range that ended today.
+var ticks = 0, shown = today();
+setInterval(function () { if (document.hidden) return; var now = today(); if (now !== shown) { if (end === shown) { var n = Math.round((Date.parse(end) - Date.parse(start)) / 864e5); end = now; start = back(n); } shown = now; return load(true); }
+  if (++ticks % 5 === 0) load(true); else if (!page && tab === 'orders' && !$('source').value && !$('find').value) relist(); }, 60000); // A filtered list reads far more, so it waits for the 5-minute update.
+</script></body></html>
