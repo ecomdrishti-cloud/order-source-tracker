@@ -2,6 +2,7 @@
 // Its log is public, so it prints no shop data.
 import { appendFile, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { load, pack, sync } from './core.mjs';
+import { addPictures } from './pictures.mjs';
 
 const { SHOP, CLIENT_ID, CLIENT_SECRET, VIEW_KEY, OLD_VIEW_KEY, PAGES_URL, BACKUP_DIR, GITHUB_OUTPUT } = process.env;
 const live = async (name) => {
@@ -23,6 +24,7 @@ if (missing.length) {
   const keys = [VIEW_KEY, OLD_VIEW_KEY].filter(Boolean);
   const store = await load(live, keys) || await load(backup, keys) || { rows: new Map(), state: {} };
   await sync(store, { SHOP, CLIENT_ID, CLIENT_SECRET });
+  try { await addPictures(store); } catch { console.log('Pictures could not be read from the shop this time.'); }
   store.state.admin = `https://admin.shopify.com/store/${SHOP.split('.')[0]}/orders/`;
   const due = Date.now() - (store.state.backup_at || 0) > 864e5 && store.rows.size > 0;
   if (due) store.state.backup_at = Date.now();
