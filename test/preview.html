@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Preparing the preview</title><p>Preparing sample numbers…</p>
+<script type="module">
+import { pack, sync } from '/core.mjs'; import { KEY, fakeShopify, put, sampleOrders } from '/sample.mjs';
+const store = { rows: new Map(), state: {} }; await sync(store, { SHOP: 's', fetch: fakeShopify(sampleOrders()).fetch }); store.state.admin = '#sample-';
+await put('sample', await pack(store, KEY)); location.replace('/sample/#key=' + KEY);
+</script>

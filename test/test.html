@@ -1,0 +1,74 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Tracker test</title><pre id="log"></pre>
+<script type="module">
+import { clickedOf, load, nameSource, pack, sync, toRow } from '/core.mjs'; import { KEY, fakeShopify, put, sampleOrders } from '/sample.mjs';
+const log = document.getElementById('log'), ok = (n, y, x) => { log.textContent += (y ? 'PASS ' : 'FAIL ') + n + (y || x === undefined ? '' : ' ' + JSON.stringify(x)) + '\n'; }, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const until = async (f, ms = 9000) => { for (const t = Date.now(); Date.now() - t < ms;) { try { if (f()) return true; } catch { /* not there yet */ } await wait(60); } return false; };
+const env = (s) => ({ SHOP: 's', fetch: s.fetch, pause: async () => {} }), from = (files) => async (n) => files[n] || null, bad = async (p) => { try { await p; return ''; } catch (e) { return e.message; } };
+try {
+  // ---- Reading orders ----
+  ok('sources are named', nameSource('https://chatgpt.com/', 'chatgpt', 'cpc') === 'ChatGPT ads' && nameSource('', '', '') === 'Direct or unknown' && nameSource('https://www.google.com/', '', '') === 'Google search');
+  const a = (k, value) => [{ key: k, value }], day = '2026-12-30';
+  ok('banner clicks are read', clickedOf(a('_banner_clicks', day + ' | Giveaway strip › UPSC | Main banner carousel › X'), day).length === 2);
+  ok('clicks from another day are left out', clickedOf(a('_banner_clicks', '2026-12-29 | Giveaway strip › UPSC'), day).length === 0);
+  ok("the popup's own label is read", clickedOf(a('Order source', 'GS Foundation popup'), day)[0] === 'Opening popup › GS Foundation popup');
+  ok('junk is ignored', clickedOf(null, day).length === 0 && clickedOf(a('_banner_clicks', 'x'), day).length === 0 && clickedOf(a('Order source', 'phone'), day).length === 0);
+  const now = Date.now(), orders = sampleOrders(now), shop = fakeShopify(orders), store = { rows: new Map(), state: {} };
+  shop.fail = 'busy'; await sync(store, env(shop), now);
+  const inTime = orders.filter((o) => Date.parse(o.createdAt) >= now - 59 * 864e5);
+  ok('all past orders are copied, also after "slow down"', store.rows.size === inTime.length && store.state.history === 'done' && !store.state.last_error, [store.rows.size, inTime.length, store.state.last_error]);
+  const row = toRow({ ...orders[0], createdAt: '2026-12-30T19:00:00Z' }); ok('days follow India time', row.day === '2026-12-31', row.day);
+  // ---- Locking and publishing ----
+  const one = await pack(store, KEY), names = Object.keys(one), text = names.map((n) => new TextDecoder('latin1').decode(one[n])).join('');
+  ok('nothing readable is published', !/#S9|sample|google|INSTAGRAM|PAID/i.test(text) && !text.includes(KEY));
+  ok('file sizes do not show the number of orders', names.filter((n) => n.endsWith('.bin')).every((n) => (one[n].length - 28) % 131072 === 0));
+  const back = await load(from(one), [KEY]);
+  ok('published data reads back the same', JSON.stringify([...back.rows].sort()) === JSON.stringify([...store.rows].sort()) && back.state.history === 'done');
+  ok('a wrong key opens nothing', /VIEW_KEY/.test(await bad(load(from(one), ['x'.repeat(40)]))));
+  ok('nothing published yet gives a fresh start', await load(async () => null, [KEY]) === null && await load(from({ 'index.json': new TextEncoder().encode('{"missing":["VIEW_KEY"]}') }), [KEY]) === null);
+  // ---- The next run ----
+  const late = { ...sampleOrders(now, 45).pop(), id: 'gid://shopify/Order/7999999', name: '#S99999', createdAt: new Date(now + 60000).toISOString(), updatedAt: new Date(now + 60000).toISOString() };
+  const slow = structuredClone(late); slow.customerJourneySummary = { ready: false }; shop.orders = [...orders, slow]; shop.calls = 0;
+  await sync(back, env(shop), now + 120000); ok('a new order is added with few requests', back.rows.size === store.rows.size + 1 && shop.calls <= 3, shop.calls);
+  ok('its source waits for Shopify', back.rows.get('7999999').closed_by === 'Being worked out by Shopify');
+  shop.orders = [...orders, late]; await sync(back, env(shop), now + 420000); ok('and is filled in later', back.rows.get('7999999').ready === 1);
+  const two = await pack(back, KEY), months = names.filter((n) => /^\d/.test(n)).sort();
+  ok('an unchanged month is published as it was', two[months[0]] === one[months[0]] && two[months.at(-1)] !== one[months.at(-1)], months);
+  ok('a half-replaced copy is refused', /being replaced/.test(await bad(load(from({ ...two, [months.at(-1)]: one[months.at(-1)] }), [KEY]))) && /being replaced/.test(await bad(load(from({ ...two, 'state.bin': one['state.bin'] }), [KEY]))));
+  const fresh = 'n'.repeat(44), moved = await load(from(two), [fresh, KEY]), three = await pack(moved, fresh);
+  ok('changing the key keeps the data and shuts out the old key', (await load(from(three), [fresh])).rows.size === back.rows.size && !!await bad(load(from(three), [KEY])));
+  shop.fail = 'login'; await sync(back, env(shop), now + 500000); ok('a refused sign-in keeps the orders and says why', back.rows.size === store.rows.size + 1 && /refused/.test(back.state.last_error));
+  const part = { rows: new Map(), state: {} }, shop2 = fakeShopify(orders); shop2.fail = 'late'; await sync(part, env(shop2), now); shop2.fail = ''; await sync(part, env(shop2), now);
+  ok('an interrupted history is finished next time', part.state.history === 'done' && part.rows.size === inTime.length && !part.state.last_error);
+  // ---- The real page, with its real security rules ----
+  store.state.admin = 'https://admin.shopify.com/store/s/orders/'; await put('check', await pack(store, KEY));
+  const f = document.createElement('iframe'); f.style.cssText = 'width:1100px;height:900px'; document.body.append(f);
+  const open = async (hash) => { f.src = 'about:blank'; await wait(80); f.src = '/check/?' + Math.random() + hash; await until(() => f.contentDocument.getElementById('dates') && f.contentDocument.readyState === 'complete'); return f.contentDocument; };
+  let D = await open('#key=' + KEY); const $ = (i) => D.getElementById(i), N = new Intl.NumberFormat('en-IN');
+  const ist = (n) => new Date(Date.now() + 19800000 - n * 864e5).toISOString().slice(0, 10), rows = [...store.rows.values()], days = (n) => rows.filter((r) => r.day >= ist(n - 1) && r.day <= ist(0));
+  ok('page shows the right number of orders', await until(() => $('t1').textContent === N.format(days(30).length)), [$('t1').textContent, days(30).length, $('msg').textContent]);
+  ok('and the right value', $('t2').textContent === '₹' + N.format(Math.round(days(30).reduce((s, r) => s + r.value, 0))));
+  ok('order numbers open Shopify', $('list').querySelector('a').href.startsWith('https://admin.shopify.com/store/s/orders/7') && $('list').querySelectorAll('tbody tr').length === 50);
+  D.querySelector('[data-d="60"]').click(); ok('an older month loads when picked', await until(() => $('t1').textContent === N.format(days(60).length)), $('t1').textContent);
+  D.querySelector('[data-d="7"]').click(); D.querySelector('[data-d="30"]').click(); ok('quick date changes end on the right one', await until(() => $('t1').textContent === N.format(days(30).length)));
+  $('source').value = 'Google search'; $('source').onchange(); const g = days(30).filter((r) => r.closed_by === 'Google search'); await until(() => [...$('list').querySelectorAll('tbody tr')].every((t) => t.cells[3].textContent === 'Google search'));
+  ok('the source filter works', $('list').querySelector('a').textContent === g.sort((x, y) => (x.created < y.created ? 1 : -1))[0].name);
+  const csv = await f.contentWindow.api('/api/orders', { csv: 1 }).then((r) => r.arrayBuffer()).then((b) => new TextDecoder().decode(b)); ok('CSV has every order', csv.trim().split('\r\n').length === days(30).length + 1);
+  D.querySelector('[data-tab=site]').click(); const clicked = days(30).filter((r) => r.clicked.length), pop = days(30).filter((r) => r.clicked.some((c) => c.startsWith('Opening popup')));
+  ok('banner tab lists buyers', await until(() => $('s_buyers').querySelectorAll('tbody tr').length === Math.min(100, clicked.length) && $('bsum').textContent.startsWith(N.format(clicked.length) + ' orders')), $('bsum').textContent);
+  ok('popup orders are counted', $('s_promos').querySelector('tbody tr').cells[1].textContent === N.format(pop.length));
+  $('s_promos').querySelector('tbody tr button').click(); ok('clicking a number shows those orders', await until(() => $('bsum').textContent.startsWith(pop.length + ' order')), $('bsum').textContent);
+  ok('no errors on the page', $('msg').hidden, $('msg').textContent);
+  D = await open('#key=wrong'); ok('a wrong link shows no data', await until(() => /not valid/.test($('msg').textContent)) && $('t1').textContent === '—');
+  D = await open(''); ok('a link without its key says so', await until(() => /full department link/.test($('msg').textContent)));
+  await put('check', { 'index.json': '{"missing":["VIEW_KEY"]}' }); D = await open('#key=' + KEY); ok('unfinished setup is explained', await until(() => /VIEW_KEY/.test($('msg').textContent)));
+  // ---- The theme file ----
+  const t = document.createElement('iframe'); document.body.append(t); const W = t.contentWindow, sent = []; localStorage.removeItem('dp_banner_clicks');
+  t.contentDocument.body.innerHTML = '<div class="acb"><button id="arrow">Next</button><a id="b" href="#x"><img alt="UPSC: flat 40% | off"></a></div><div id="shopify-section-x__lakshya_giveaway"><a id="g" href="#y">State PCS</a></div><a id="o" href="#z">Other</a>';
+  W.fetch = async (u, i) => { sent.push([u, JSON.parse(i.body).attributes._banner_clicks]); return new Response('{}'); };
+  const s = t.contentDocument.createElement('script'); s.textContent = (await (await fetch('/banner-clicks.liquid')).text()).replace(/<\/?script>/g, ''); t.contentDocument.body.append(s);
+  for (const i of ['arrow', 'o', 'b', 'g', 'b']) t.contentDocument.getElementById(i).click();
+  ok('only banners and strips are noted, once each', sent.length === 3 && sent[2][0] === '/cart/update.js' && sent[2][1] === ist(0) + ' | Giveaway strip › State PCS | Main banner carousel › UPSC: flat 40% off', sent);
+  ok('and the tracker reads the note', clickedOf(a('_banner_clicks', sent[2][1]), ist(0)).length === 2); localStorage.removeItem('dp_banner_clicks');
+} catch (e) { log.textContent += 'FAIL crashed: ' + e.stack + '\n'; }
+log.textContent += 'DONE';
+</script>
