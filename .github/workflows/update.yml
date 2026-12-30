@@ -44,8 +44,8 @@ jobs:
           SHOP: drnhgr-xv.myshopify.com
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
-          VIEW_KEY: ${{ secrets.NEW_VIEW_KEY || secrets.VIEW_KEY }}
-          OLD_VIEW_KEY: ${{ secrets.NEW_VIEW_KEY && secrets.VIEW_KEY || secrets.OLD_VIEW_KEY }} # opens data locked with the former key
+          VIEW_KEY: ${{ secrets.TRACKER_KEY || secrets.NEW_VIEW_KEY || secrets.VIEW_KEY }}
+          OLD_VIEW_KEY: ${{ secrets.TRACKER_KEY && secrets.NEW_VIEW_KEY || secrets.VIEW_KEY }} # opens data locked with the former key
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
           BACKUP_DIR: ${{ runner.temp }}/backup
       - name: Save the daily backup
