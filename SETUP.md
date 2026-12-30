@@ -37,14 +37,14 @@ Anyone with the full link can read the orders. Send it only to the department.
 
 ## 4. Banner and strip clicks
 
-Orders from the opening popup are recognised without any change. For the banners and strips, the theme needs one small file. Try it on a copy of the theme first.
+Orders from the opening popup are recognised without any change. For the banners, strips, footer links and footer keywords ("Popular Searches"), the theme needs one small file. In the footer, only links that lead to products, collections or product searches count. Try it on a copy of the theme first.
 
 1. In Shopify admin, go to **Online Store → Themes → Edit code**.
 2. Under **Snippets**, add `banner-clicks` and paste in all of `banner-clicks.liquid`.
 3. In `layout/theme.liquid`, add `{% render 'banner-clicks' %}` just before `</body>`.
 4. Click a banner in the shop, add a product to the cart and place a test order. The order in Shopify shows `_banner_clicks` under its additional details.
 
-Mention in the shop's privacy policy that banner clicks are saved with the order.
+Mention in the shop's privacy policy that clicks on banners and footer links are saved with the order.
 
 ## Good to know
 
@@ -52,7 +52,7 @@ Mention in the shop's privacy policy that banner clicks are saved with the order
 - **History:** it starts with the last 59 days, because Shopify limits apps to 60 days of past orders. From then on it keeps everything.
 - **What it cannot show:** the total number of clicks or popup views, visitors who did not buy, and buyers' names. An order number opens the order in Shopify, where staff can see the buyer.
 - **Buy now:** orders placed with the product page's "Buy it now" button skip the cart, so they may miss their banner click. Their source is still shown.
-- **To change the department link:** add the present key as the secret `OLD_VIEW_KEY`, put a new key in `VIEW_KEY`, and run the workflow. When it has finished, delete `OLD_VIEW_KEY`. Links with the former key stop opening new data.
+- **To change the department link, or if the key is lost:** the key in use is the secret `TRACKER_KEY`; the workflow also tries `NEW_VIEW_KEY` as the former key. Put the new key in `NEW_VIEW_KEY`, then in `.github/workflows/update.yml` swap the two names on the `VIEW_KEY` and `OLD_VIEW_KEY` lines. The next run opens the data with the former key and locks it with the new one. Never replace the key in use directly. Afterwards, open the new link and check that orders show.
 - **Backup:** once a day a locked copy goes to the branch `data`. It is only readable with the `VIEW_KEY`. Do not lose the key.
 - **If updates stop:** look at the **Actions** tab. GitHub emails the account owner when a run fails.
 - **A new banner or strip:** add it to `PARTS` in `banner-clicks.liquid`, and its name to `PROMOS` in `page.html`.

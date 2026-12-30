@@ -1,5 +1,5 @@
 <script>
-// Banner clicks: notes on the cart which banner or strip was clicked today, so the order shows it. Changes nothing visitors see.
+// Banner clicks: notes on the cart which banner, strip, footer link or footer keyword was clicked today, so the order shows it. Changes nothing visitors see.
 // Lives in snippets/banner-clicks.liquid and is rendered once, just before the closing body tag in layout/theme.liquid.
 // The opening popup is not listed here, because it already writes "Order source" on the cart by itself.
 (() => {
@@ -9,12 +9,16 @@
     ['[id*="lakshya_giveaway"]', 'Giveaway strip'],
     ['.dp-strip__inner', 'Book strip (product page)'],
     ['.croma-offer-banner', 'Offer banner (product page)'],
+    ['.footer-popular-searches', 'Footer keywords'], // before the footer itself, because it sits inside it
+    ['.custom-footer', 'Footer links'],
   ];
   const tidy = (s) => String(s || '').replace(/[\s|›]+/g, ' ').trim().slice(0, 80);
   const pictureName = (el) => { const p = el.querySelector('img[alt]:not([alt=""]), video[aria-label]'); return p ? p.getAttribute('alt') || p.getAttribute('aria-label') : ''; };
   function nameClick(target) {
     const el = target instanceof Element && target.closest('a[href]'), hit = el && PARTS.find(([css]) => el.closest(css));
     if (!hit) return ''; // Arrows and dots inside a banner are buttons, not links, and do not count.
+    // In the footer only links that lead to products count, not contact, policy, app or social links.
+    if (hit[1].startsWith('Footer') && !(el.host === new URL(document.baseURI).host && /\/(products|collections|search)(\/|$)/.test(el.pathname))) return '';
     const picture = tidy(pictureName(el)), words = tidy(el.getAttribute('aria-label')) || tidy(el.textContent);
     let item = (hit[1] === 'Main banner carousel' || el.pathname.includes('/products/') ? picture || words : words || picture) || el.pathname;
     if (hit[1] === 'Book strip (product page)') {
